@@ -21,7 +21,11 @@ export const sendAudioToWebhook = async (audioBlob, metadata = {}) => {
     
     formData.append('audio', audioBlob, fileName);
     formData.append('language', metadata.language || 'de-DE');
-    formData.append('sessionId', metadata.sessionId || crypto.randomUUID());
+    formData.append('sessionId', metadata.sessionId || (
+      (typeof crypto !== 'undefined' && crypto.randomUUID) 
+        ? crypto.randomUUID() 
+        : Math.random().toString(36).substring(2, 15)
+    ));
     formData.append('startedAt', metadata.startedAt || new Date().toISOString());
     
     if (metadata.durationMs) {
